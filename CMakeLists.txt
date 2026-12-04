@@ -39,15 +39,10 @@ if(EMSCRIPTEN)
 
 	set(CMAKE_EXECUTABLE_SUFFIX ".html" CACHE INTERNAL "")
 else()
-	include(FindPkgConfig)
-	pkg_search_module(SDL3 REQUIRED sdl3)
+	find_package(SDL3 REQUIRED)
 
-	target_include_directories(${PROJECT_NAME} PRIVATE
-		${SDL3_INCLUDE_DIRS}
-	)
-	
 	target_link_libraries(${PROJECT_NAME} PRIVATE
-		${SDL3_LIBRARIES}
+		SDL3::SDL3
 	)
 endif()
 
